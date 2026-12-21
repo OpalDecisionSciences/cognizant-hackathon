@@ -5,7 +5,7 @@
       "name": "michelin_guide",
       "front_man": "concierge",
       "hocon": "./michelin_guide.network.json",
-      "description": "Find MICHELIN Guide restaurants with photos by mood, dish, city or award, open one on the page, request a table or place a demonstration pickup order that the staff panel shows with a deadline.",
+      "description": "Find guide-starred restaurants with photos by mood, dish, city or award, open one on the page, request a table or place a demonstration pickup order that the staff panel shows with a deadline.",
       "tags": ["agentified-website", "restaurants", "hybrid-search"],
       "sample_queries": [
         "Where can I find a vegetarian tasting menu in Paris?",
