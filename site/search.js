@@ -156,10 +156,16 @@ export class HybridSearch {
   }
 }
 
-/** Build the browser query embedder from @huggingface/transformers. */
+/** Build the browser query embedder from the copy of @huggingface/transformers served by this site. */
 export async function loadBrowserEmbedder(model) {
-  const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js");
-  env.allowLocalModels = false;
+  const base = new URL("./", import.meta.url);
+  const { pipeline, env } = await import(new URL("vendor/transformers/transformers.min.js", base).href);
+  // Everything comes from this site: no CDN, no model hub, so it works wherever the page does.
+  env.allowRemoteModels = false;
+  env.allowLocalModels = true;
+  env.localModelPath = new URL("models/", base).href;
+  env.backends.onnx.wasm.wasmPaths = new URL("vendor/transformers/", base).href;
+  env.backends.onnx.wasm.numThreads = 1;
   const extractor = await pipeline("feature-extraction", model, { dtype: "q8" });
   return async (text) => { const r = await extractor([text], { pooling: "mean", normalize: true }); return r.data; };
 }

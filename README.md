@@ -92,5 +92,7 @@ and Netlify read. HTTPS is required by the specification.
 - Photos: published by each restaurant on its own website; shown reduced, for
   identification, with a link to the source on each detail panel.
 - Agent runtime: the Open Agentic Web reference runtime, Apache License 2.0.
-- Embeddings: `Xenova/all-MiniLM-L6-v2` via `@huggingface/transformers`, Apache 2.0.
+- Embeddings: `Xenova/all-MiniLM-L6-v2` (Apache 2.0) run by `@huggingface/transformers` and ONNX Runtime Web
+  (both Apache 2.0 / MIT); the library, its WebAssembly runtime and the model files are served from this
+  site under `site/vendor/` and `site/models/`, so search needs no CDN and no model hub.
 - This repository: Apache License 2.0. Copyright 2026 Jeannine Jordan.
