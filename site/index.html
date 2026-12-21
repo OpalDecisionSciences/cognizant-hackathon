@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Starred Table</title>
+<meta name="description" content="343 MICHELIN Guide restaurants with photos, searched by meaning in your browser, with an assistant that can request a table or place a pickup order and a staff panel that shows the notification. An open agentic website.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<link rel="agent-manifest" href="agent-manifest.json">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">An open agentic website · Opal Decision Sciences</p>
+  <h1>The Starred Table</h1>
+  <p class="lede">Restaurants from the MICHELIN Guide, with the photos they publish, searched by meaning in your own browser. Ask the assistant, or use the page.</p>
+  <p class="small muted"><span id="counts"></span> · search: <span id="mode"></span></p>
+</div></header>
+
+<main>
+<section id="find"><div class="wrap">
+  <h2>Find a table worth the trip</h2>
+  <form id="search-form" class="search" autocomplete="off">
+    <label>What are you in the mood for?<input name="query" data-agent-check="page-search" placeholder="a quiet omakase counter · vegetarian tasting menu in Paris · wine pairing with a sea view" maxlength="200"></label>
+    <button type="submit">Search</button>
+    <div class="filters">
+      <label>Award<select name="award" id="f-award"><option value="">Any</option></select></label>
+      <label>Country<select name="country" id="f-country"><option value="">Any</option></select></label>
+      <label>Cuisine contains<input name="cuisine" placeholder="Japanese, Modern, Seafood…" maxlength="60"></label>
+    </div>
+  </form>
+  <p id="search-msg" class="msg" role="status"></p>
+  <p id="results-head"></p>
+  <div id="results" class="grid" aria-live="polite"></div>
+
+  <article id="detail" hidden aria-labelledby="d-name">
+    <div class="top"><div><h2 id="d-name"></h2><p id="d-meta" class="muted"></p></div><button id="d-close" class="ghost" type="button">Close</button></div>
+    <p id="d-desc"></p>
+    <div id="d-gallery" class="gallery"></div>
+    <p id="d-credit" class="small muted"></p>
+    <div class="two">
+      <div>
+        <dl class="facts">
+          <dt>Address</dt><dd id="d-address"></dd>
+          <dt>Phone</dt><dd id="d-phone"></dd>
+          <dt>Website</dt><dd><a id="d-site" rel="noopener" target="_blank"></a></dd>
+          <dt>Guide page</dt><dd><a id="d-guide" rel="noopener" target="_blank">On the MICHELIN Guide</a></dd>
+          <dt>Facilities</dt><dd><ul id="d-facilities" class="plain"></ul></dd>
+        </dl>
+        <h3>Saved notes</h3>
+        <pre id="d-doc" class="doc"></pre>
+      </div>
+      <div>
+        <p class="notice" id="demo-note">Table requests and pickup orders on this site are a demonstration. They appear on the staff panel below with a deadline and reach no restaurant. No payment is taken.</p>
+        <form id="request-form" class="act">
+          <h3>Request a table</h3>
+          <input type="hidden" name="id" id="rq-id">
+          <div class="row"><label>Date<input type="date" name="date" id="rq-date" required></label><label>Time (24-hour)<input type="time" name="time" required value="19:30"></label></div>
+          <div class="row"><label>Guests<input type="number" name="party" min="1" max="12" value="2" required></label><label>Name<input name="name" maxlength="80" required></label></div>
+          <label>Phone or e-mail (optional)<input name="contact" maxlength="80"></label>
+          <label>Note (optional)<input name="note" maxlength="300"></label>
+          <button type="submit">Send the request</button>
+          <p id="request-msg" class="msg" role="status"></p>
+        </form>
+        <form id="order-form" class="act">
+          <h3>Order for pickup</h3>
+          <input type="hidden" name="id" id="od-id">
+          <label>What would you like?<textarea name="items" rows="2" maxlength="400" required placeholder="two tasting boxes, one vegetarian"></textarea></label>
+          <div class="row"><label>Ready in (minutes)<input type="number" name="ready_in_minutes" min="15" max="240" value="45" required></label><label>Name<input name="name" maxlength="80" required></label></div>
+          <label>Phone (optional)<input name="phone" maxlength="40"></label>
+          <button type="submit">Place the order</button>
+          <p id="order-msg" class="msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading"><div class="wrap">
+  <h2 id="assistant-heading">Ask The Starred Table</h2>
+  <p>Ask for a restaurant by mood, dish, city or award, open one on this page, request a table or place a pickup order. It answers from this site's data and nothing else.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</div></section>
+
+
+<section id="staff"><div class="wrap">
+  <p class="eyebrow">Staff panel · the other side of the counter</p>
+  <h2>Fulfilment queue <span id="staff-count" class="small muted"></span></h2>
+  <p class="small">When a visitor, or the assistant on their behalf, requests a table or places a pickup order, the kitchen sees it here with the time it is due. Orders turn amber at ten minutes and red when overdue. This is the notification a small shop needs when an online order lands; here it lives in your browser only.</p>
+  <ul id="staff-queue" class="queue"></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Acknowledgements.</strong> Restaurant records come from the <a href="https://github.com/ngshiheng/michelin-my-maps" rel="noopener">Michelin My Maps</a> dataset by Jerry Ng, MIT License, curated from the public <a href="https://guide.michelin.com/en/restaurants" rel="noopener">MICHELIN Guide</a>. MICHELIN is a trademark of its owner; this site is independent and not affiliated with or endorsed by the MICHELIN Guide. Photos were published by each restaurant on its own website and are shown reduced, for identification, with a link to the source. Search is a browser port of the hybrid retriever from the <a href="https://github.com/OpalDecisionSciences/portfolio_app_production" rel="noopener">Michelin RAG project</a>, with sentence embeddings by all-MiniLM-L6-v2. Agent runtime from the <a href="https://github.com/cognizant-ai-labs/agentic-web" rel="noopener">Open Agentic Web</a> reference, Apache 2.0.</p>
+  <p>Built by Jeannine Jordan, <a href="https://www.opaldecisionsciences.com/" rel="noopener">Opal Decision Sciences</a>, for the Open Agentic Web Challenge. Source on GitHub under Apache 2.0. Your messages to the assistant, and the page data it reads, go to the LLM provider you choose; nothing else leaves this page.</p>
+</div></footer>
+</body>
+</html>

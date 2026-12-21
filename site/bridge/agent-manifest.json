@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "michelin_guide"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

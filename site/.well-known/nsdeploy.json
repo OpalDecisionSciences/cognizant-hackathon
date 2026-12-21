@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "michelin_guide",
+      "front_man": "concierge",
+      "aliases": [
+        "michelin_guide",
+        "concierge",
+        "the_starred_table"
+      ],
+      "url": "michelin_guide"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

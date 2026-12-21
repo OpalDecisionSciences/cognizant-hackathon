@@ -1,0 +1,64 @@
+{
+  "brand": "The Starred Table Assistant",
+  "networks": [
+    {
+      "name": "michelin_guide",
+      "front_man": "concierge",
+      "hocon": "./michelin_guide.network.json",
+      "description": "Find MICHELIN Guide restaurants with photos by mood, dish, city or award, open one on the page, request a table or place a demonstration pickup order that the staff panel shows with a deadline.",
+      "tags": ["agentified-website", "restaurants", "hybrid-search"],
+      "sample_queries": [
+        "Where can I find a vegetarian tasting menu in Paris?",
+        "Is Arpège in the guide, and does it have photos here?",
+        "Open the first result and tell me what the saved notes say about the chef.",
+        "Request a table for two at Arpège next Saturday at 20:00 under the name Sam Lee.",
+        "Order two tasting boxes for pickup at Alma in 45 minutes under the name Sam Lee.",
+        "Can you book and pay for my table and send me the confirmation e-mail?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "michelin_guide",
+    "front_man": "concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#7a1f1f" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "michelin_guide", "front_man": "concierge", "aliases": ["michelin_guide", "concierge", "the_starred_table"], "url": "michelin_guide" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state", "search_restaurants", "lookup_restaurant", "get_restaurant", "get_staff_queue",
+      "show_restaurant", "request_table", "place_pickup_order"
+    ]
+  }
+}
